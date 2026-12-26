@@ -4,1022 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Appiah-Appiagyei Alan | 15yo Graphic Designer creating clean, affordable visuals for small businesses in Ghana & beyond.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Alan Design | Clean Graphics for Small Businesses">
   <meta property="og:description" content="Professional, affordable design for startups, boutiques & local brands.">
   <meta property="og:image" content="https://via.placeholder.com/1200x630/2e4a36/f5f5dc?text=Alan+Design+Portfolio">
-  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:url" content="https://alan-studio-ten.vercel.app">
   <title>Appiah-Appiagyei Alan | Graphic Designer</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Times+New+Roman&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <style>
-    :root {
-      /* 🌿 Nature-inspired palette mixed with modern digital accents */
-      --bg: #070a12;
-      --bg-alt: #101625;
-      --bg-card: #151d2f;
-      --text: #ffffff;
-      --text-muted: #8b9bb4;
-      --accent: #00e5ff;
-      --accent-hover: #00c8db;
-      --accent-gradient: linear-gradient(135deg, #00e5ff 0%, #3b82f6 100%);
-
-      --border: rgba(0, 229, 255, 0.18);
-      --border-strong: #00e5ff;
-      --border-hover: rgba(0, 229, 255, 0.4);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px rgba(0, 229, 255, 0.12);
-      --shadow-lg: 0 16px 40px rgba(0,0,0,0.5);
-      --accent-glow: 0 0 25px rgba(0, 229, 255, 0.35);
-      --radius: 14px;
-      --spacing: 5rem;
-      --transition-fast: 0.2s ease;
-      --transition-smooth: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .nav-links a.active {
-      color: var(--text);
-      border-radius: 6px;
-      padding-left: 0.55rem;
-      padding-right: 0.55rem;
-      background: rgba(0, 229, 255, 0.1);
-      box-shadow: inset 0 -2px 0 var(--border-strong);
-    }
-
-    .service-card, .faq-item, .about-img, input, textarea {
-      border: 1px solid var(--border);
-    }
-
-    .service-card:hover {
-      border-color: var(--border-hover);
-    }
-
-    /* ✅ DYNAMIC WHATSAPP TRANSITION */
-    #wa-transition {
-      position: fixed; 
-      inset: 0;
-      background: rgba(7, 10, 18, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    #wa-transition.show {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .wa-content {
-      text-align: center;
-      color: white;
-      transform: scale(0.8) translateY(20px);
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      padding: 2rem;
-      max-width: 90vw;
-    }
-
-    #wa-transition.show .wa-content {
-      transform: scale(1) translateY(0);
-    }
-
-    .wa-rocket {
-      font-size: clamp(60px, 15vw, 90px);
-      display: inline-block;
-      animation: rocketCrazy 0.8s infinite ease-in-out, glowPulse 1s infinite alternate;
-      filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.8));
-    }
-
-    @keyframes rocketCrazy {
-      0% { transform: translateY(0) rotate(-8deg) scale(1); }
-      25% { transform: translateY(-20px) rotate(8deg) scale(1.1); }
-      50% { transform: translateY(-10px) rotate(-8deg) scale(1.15); }
-      75% { transform: translateY(-25px) rotate(8deg) scale(1.05); }
-      100% { transform: translateY(0) rotate(-8deg) scale(1); }
-    }
-
-    @keyframes glowPulse {
-      0% { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6)); }
-      100% { filter: drop-shadow(0 0 30px rgba(0, 229, 255, 1)) drop-shadow(0 0 50px rgba(59, 130, 246, 0.8)); }
-    }
-
-    .wa-content h2 {
-      font-size: clamp(1.4rem, 5vw, 2rem);
-      margin: 20px 0 10px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #00e5ff, #3b82f6, #00e5ff);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradientShift 2s linear infinite;
-    }
-
-    .wa-content p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 15px;
-    }
-
-    .wa-dots span {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      background: #25d366;
-      border-radius: 50%;
-      margin: 0 6px;
-      animation: bounceCrazy 0.8s infinite ease-in-out;
-      box-shadow: 0 0 10px #25d366;
-    }
-
-    .wa-dots span:nth-child(2) { animation-delay: 0.15s; }
-    .wa-dots span:nth-child(3) { animation-delay: 0.3s; }
-
-    @keyframes bounceCrazy {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-18px) scale(1.3); }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; min-height: 100%; }
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: 
-        radial-gradient(ellipse at top, rgba(46,125,50,0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at bottom, rgba(198,40,40,0.06) 0%, transparent 50%),
-        var(--bg);
-      min-height: 100vh;
-      min-height: 100dvh;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-      overflow-wrap: break-word;
-      display: flex;
-      flex-direction: column;
-    }
-
-    main { 
-      flex: 1; 
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background-image: 
-        radial-gradient(circle at 20% 30%, rgba(46,125,50,0.03) 0%, transparent 20%),
-        radial-gradient(circle at 80% 70%, rgba(198,40,40,0.03) 0%, transparent 20%);
-      pointer-events: none;
-      z-index: -1;
-      animation: float 30s linear infinite;
-    }
-
-    a { color: inherit; text-decoration: none; transition: color var(--transition-fast); }
-    img { max-width: 100%; height: auto; display: block; }
-    ul { list-style: none; }
-
-    .container { 
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 clamp(1rem, 4vw, 2rem); 
-    }
-    section { 
-      padding: var(--spacing) 0;
-      border-bottom: 1px solid var(--border);
-    }
-    section:last-of-type { border-bottom: none; }
-    
-    main > section { display: none !important; }
-    
-    /* ✅ FIX: Active sections fill the screen below header, preventing empty gaps */
-    main > section.active-section { 
-      display: flex !important; 
-      flex-direction: column;
-      min-height: calc(100dvh - 70px);
-      padding: 2rem 0;
-    }
-
-    /* ✅ FIX: Center content in naturally short sections */
-    #testimonials.active-section .container,
-    #faq.active-section .container,
-    #blog.active-section .container {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      flex: 1;
-    }
-
-    main > section#home.active-section { 
-      min-height: 100dvh;
-      justify-content: center;
-    }
-
-    h1, h2, h3 {
-      line-height: 1.25;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em; 
-    }
-    h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700; }
-    h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
-    h3 { font-size: 1.15rem; font-weight: 600; }
-    p { margin-bottom: 1rem; color: var(--text-muted); font-size: clamp(0.95rem, 2.5vw, 1rem); }
-    
-    .btn {
-      display: inline-flex; 
-      padding: 0.9rem 2rem;
-      background: var(--accent-gradient);
-      background-size: 200% 200%;
-      color: #fff;
-      border-radius: var(--radius); 
-      font-weight: 600;
-      transition: all var(--transition-smooth);
-      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
-      animation: gradientShift 4s ease infinite, pulse 2.5s infinite;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      touch-action: manipulation;
-    }
-    .btn:hover { 
-      transform: translateY(-3px) scale(1.03); 
-      box-shadow: var(--accent-glow), 0 8px 25px rgba(0,0,0,0.3);
-      background-position: 100% 50%;
-    }
-    .btn:active { transform: translateY(-1px); }
-    .btn:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    header {
-      position: sticky;
-      top: 0; 
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      backdrop-filter: blur(12px); 
-      border-bottom: 1px solid rgba(0, 229, 255, 0.18);
-      z-index: 1000;
-      padding: 0.75rem 0;
-      box-shadow: var(--shadow-md);
-    }
-    nav { 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      gap: 1rem;
-    }
-    .logo { 
-      font-weight: 700; 
-      font-size: 1.1rem; 
-      letter-spacing: -0.5px;
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 200% auto;
-      animation: gradientShift 5s ease infinite;
-      white-space: nowrap;
-    }
-    
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      padding: 8px;
-      z-index: 1001;
-      background: none;
-      border: none;
-      min-width: 44px;
-      min-height: 44px;
-      align-items: center;
-      justify-content: center;
-    }
-    .nav-toggle span {
-      width: 26px;
-      height: 3px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: var(--transition-fast);
-    }
-    
-    .nav-links { 
-      display: flex; 
-      gap: 1.4rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .nav-links a { 
-      font-size: 0.9rem; 
-      font-weight: 500; 
-      color: var(--text-muted);
-      position: relative;
-      padding: 0.4rem 0.2rem;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
-    .nav-links a:hover,
-    .nav-links a:focus {
-      color: var(--text);
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent-gradient);
-      transition: width var(--transition-smooth);
-      border-radius: 2px;
-    }
-    .nav-links a:hover::after,
-    .nav-links a:focus::after { width: 100%; }
-
-    #home {
-      text-align: center; 
-      padding: 6rem 0 4rem;
-      background: var(--bg-alt);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #home::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(46,125,50,0.12) 0%, transparent 70%);
-      animation: float 25s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-    #home > .container { position: relative; z-index: 1; width: 100%; }
-    #home h1 {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 200% auto;
-      animation: gradientShift 4s linear infinite;
-      margin-bottom: 1.2rem;
-      line-height: 1.2;
-    }
-    #home p { 
-      max-width: 600px;
-      margin: 1.2rem auto 2rem;
-      font-size: 1.05rem;
-      color: var(--text); 
-      line-height: 1.7;
-    }
-    #home .btn { margin-inline: auto; }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .about-grid > *, .contact-grid > *, .portfolio-grid > *, .services-grid > *, .testimonial-grid > *, .blog-grid > * {
-      min-width: 0;
-    }
-    
-    .about-img {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      width: min(100%, 420px);
-      aspect-ratio: 4 / 5;
-      height: auto;
-      display: flex;
-      align-items: center; 
-      justify-content: center;
-      color: var(--text-muted);
-      font-style: italic;
-      border: 2px solid var(--border);
-      overflow: hidden;
-      transition: transform var(--transition-smooth);
-      position: relative;
-    }
-    .about-img:hover {
-      transform: scale(1.02);
-      box-shadow: var(--accent-glow);
-    }
-    .about-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.5s ease; 
-    }
-    .about-img:hover img { transform: scale(1.05); }
-    
-    .about-img-placeholder {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text);
-    }
-    .about-img-placeholder i {
-      font-size: 2.5rem;
-      margin-bottom: 0.8rem;
-      opacity: 0.7;
-      display: block;
-    }
-
-    #portfolio { background: var(--bg-alt); }
-    .portfolio-grid {
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 1.2rem; 
-    }
-    .project-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 2px solid transparent; 
-      position: relative;
-      transition: all var(--transition-smooth); 
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .project-card::before {
-      content: ''; 
-      position: absolute;
-      inset: 0; 
-      padding: 2px;
-      background: var(--accent-gradient);
-      border-radius: inherit;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity var(--transition-smooth);
-      pointer-events: none;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg), var(--accent-glow); 
-    }
-    .project-card:hover::before { opacity: 1; }
-    
-    .project-img {
-      aspect-ratio: 4 / 3;
-      height: auto;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.9rem; 
-      text-align: center;
-      padding: 0.8rem;
-      transition: background var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-    .project-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform 0.3s ease;
-    }
-    .project-card:hover .project-img {
-      background: linear-gradient(135deg, rgba(46,125,50,0.15), rgba(198,40,40,0.1));
-    }
-    .project-card:hover .project-img img { transform: scale(1.05); }
-    
-    .project-info { padding: 1rem; }
-    .project-info span { 
-      font-size: 0.75rem;
-      color: var(--accent-hover); 
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px; 
-    }
-    .project-info h3 {
-      transition: color var(--transition-fast);
-      font-size: 1.1rem;
-    }
-    .project-card:hover .project-info h3 { color: var(--text); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); 
-      gap: 1.2rem; 
-    }
-    .service-card {
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-      box-shadow: var(--shadow-sm);
-      transition: all var(--transition-smooth);
-      position: relative; 
-      overflow: hidden;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute; 
-      top: 0; 
-      left: -100%;
-      width: 100%; 
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(245,245,220,0.08), transparent);
-      transition: left 0.7s ease;
-      pointer-events: none;
-    }
-    .service-card:hover::before { left: 100%; }
-    .service-card:hover {
-      border-color: var(--accent); 
-      box-shadow: var(--shadow-md), var(--accent-glow);
-      transform: translateY(-3px);
-    }
-    .service-card ul { 
-      margin: 0.7rem 0 1rem;
-      padding-left: 1.2rem;
-      list-style: disc;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    .service-card li { margin-bottom: 0.35rem; transition: color var(--transition-fast); }
-    .service-card:hover li { color: var(--text); }
-
-    #testimonials { background: var(--bg-alt); }
-    .testimonial-grid {
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 1.2rem;
-    }
-    .testimonial {
-      background: var(--bg-card);
-      padding: 1.5rem;
-      border-radius: var(--radius);
-      border-left: 4px solid var(--accent); 
-      box-shadow: var(--shadow-sm);
-      transition: all var(--transition-smooth);
-      position: relative;
-    }
-    .testimonial::after {
-      content: '"';
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      font-size: 3rem; 
-      color: rgba(46, 125, 50, 0.15);
-      font-family: Georgia, serif; 
-      line-height: 1;
-    }
-    .testimonial:hover {
-      transform: translateY(-3px); 
-      box-shadow: var(--shadow-md), 0 0 0 2px rgba(46,125,50,0.2);
-      border-left-color: var(--accent-hover);
-    }
-    .testimonial p {
-      font-style: italic;
-      margin-bottom: 0.7rem;
-      font-size: 1rem; 
-      position: relative;
-      z-index: 1;
-      line-height: 1.6;
-    }
-    .testimonial cite { 
-      font-weight: 600;
-      font-style: normal;
-      font-size: 0.85rem;
-      color: var(--text); 
-      display: block; 
-      margin-top: 0.4rem; 
-    }
-
-    #faq { background: var(--bg-alt); }
-    .faq-grid {
-      max-width: 700px; 
-      margin: 1.5rem auto 0; 
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem; 
-    }
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border); 
-      border-radius: var(--radius);
-      padding: 1rem;
-      cursor: pointer; 
-      transition: all var(--transition-smooth);
-    }
-    .faq-item:hover { border-color: var(--accent); }
-    .faq-item summary { 
-      font-weight: 600;
-      font-size: 1rem; 
-      list-style: none; 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      min-height: 44px;
-    }
-    .faq-item summary::after {
-      content: '+'; 
-      font-size: 1.3rem;
-      transition: transform 0.3s ease;
-    }
-    .faq-item[open] summary::after { transform: rotate(45deg); }
-    .faq-item p { 
-      margin: 0.7rem 0 0;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .blog-grid { 
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 1.2rem; 
-    }
-    .blog-card {
-      background: var(--bg-card); 
-      padding: 1.3rem; 
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      transition: all var(--transition-smooth); 
-      position: relative; 
-      overflow: hidden;
-    }
-    .blog-card::before { 
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 0;
-      background: var(--accent-gradient); 
-      transition: height var(--transition-smooth);
-    }
-    .blog-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent);
-      transform: translateX(3px);
-    }
-    .blog-card:hover::before { height: 100%; }
-    .blog-card time { 
-      font-size: 0.75rem; 
-      color: var(--accent-hover);
-      display: block; 
-      margin-bottom: 0.4rem;
-      font-weight: 600;
-      letter-spacing: 0.5px; 
-    }
-    .blog-card h3 {
-      transition: color var(--transition-fast);
-      margin-bottom: 0.4rem;
-      font-size: 1.1rem;
-    }
-    .blog-card:hover h3 { color: var(--text); }
-
-    .contact-grid { 
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
-      gap: 2rem; 
-      align-items: start;
-    }
-    .contact-info ul { margin-top: 0.8rem; }
-    .contact-info li { 
-      margin-bottom: 0.7rem;
-      display: flex; 
-      align-items: center;
-      gap: 0.7rem; 
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: transform var(--transition-fast); 
-    }
-    .contact-info li:hover { transform: translateX(3px); color: var(--text); }
-    .contact-info li::before {
-      content: ''; 
-      display: inline-block;
-      width: 7px; 
-      height: 7px; 
-      background: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0; 
-      transition: background var(--transition-fast); 
-    }
-    .contact-info li:hover::before {
-      background: var(--accent-hover);
-      animation: pulse 1s infinite;
-    }
-    form {
-      display: flex;
-      flex-direction: column; 
-      gap: 0.9rem; 
-      width: 100%;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 0.85rem;
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      font-family: inherit;
-      font-size: 1rem;
-      transition: all var(--transition-smooth);
-      background: var(--bg-alt);
-      color: var(--text);
-      min-height: 48px;
-    }
-    input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
-    input:focus, textarea:focus { 
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.25);
-      background: var(--bg); 
-      transform: translateY(-1px); 
-    }
-    textarea { min-height: 120px; resize: vertical; }
-
-    footer {
-      text-align: center;
-      padding: 2rem 0;
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-    footer p { margin: 0; transition: color var(--transition-fast); }
-    footer:hover p { color: var(--text); }
-
-    @keyframes fadeInUp { 
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse { 
-      0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); } 
-      70% { box-shadow: 0 0 0 12px rgba(46, 125, 50, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
-    }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; } 
-      100% { background-position: 0% 50%; } 
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); } 
-      50% { transform: translateY(-15px) rotate(2deg); } 
-    }
-
-    .animate-on-scroll {
-      opacity: 0;
-      transform: translateY(20px); 
-      transition: opacity 0.6s ease, transform 0.6s ease; 
-    }
-    .animate-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .portfolio-grid .project-card:nth-child(1) { transition-delay: 0.1s; }
-    .portfolio-grid .project-card:nth-child(2) { transition-delay: 0.2s; }
-    .portfolio-grid .project-card:nth-child(3) { transition-delay: 0.3s; }
-    .portfolio-grid .project-card:nth-child(4) { transition-delay: 0.4s; }
-    .portfolio-grid .project-card:nth-child(5) { transition-delay: 0.5s; }
-    .services-grid .service-card:nth-child(1) { transition-delay: 0.1s; }
-    .services-grid .service-card:nth-child(2) { transition-delay: 0.2s; }
-    .services-grid .service-card:nth-child(3) { transition-delay: 0.3s; }
-    .services-grid .service-card:nth-child(4) { transition-delay: 0.4s; }
-    .services-grid .service-card:nth-child(5) { transition-delay: 0.5s; }
-    .testimonial-grid .testimonial:nth-child(1) { transition-delay: 0.1s; }
-    .testimonial-grid .testimonial:nth-child(2) { transition-delay: 0.2s; }
-    .blog-grid .blog-card:nth-child(1) { transition-delay: 0.1s; }
-    .blog-grid .blog-card:nth-child(2) { transition-delay: 0.2s; }
-    .blog-grid .blog-card:nth-child(3) { transition-delay: 0.3s; }
-
-    .whatsapp-btn {
-      position: fixed;
-      bottom: 1.2rem;
-      right: 1.2rem;
-      width: 52px; 
-      height: 52px;
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center; 
-      font-size: 1.4rem;
-      box-shadow: 0 4px 12px var(--border-strong);
-      z-index: 999;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      text-decoration: none;
-      min-width: 48px;
-      min-height: 48px;
-      touch-action: manipulation;
-    }
-    .whatsapp-btn:hover { 
-      transform: scale(1.1);
-      box-shadow: 0 6px 16px var(--shadow-md);
-    }
-    .whatsapp-btn:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 3px;
-    }
-
-    .lightbox {
-      position: fixed; 
-      inset: 0;
-      background: rgba(0,0,0,0.95);
-      display: none; 
-      align-items: center; 
-      justify-content: center;
-      z-index: 1000;
-      flex-direction: column; 
-      padding: 1.5rem;
-    }
-    .lightbox.active { display: flex; }
-    .lightbox img {
-      width: auto;
-      max-width: min(95vw, 900px); 
-      max-height: 65vh;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
-    }
-    .lightbox-close { 
-      position: absolute;
-      top: 1rem;
-      right: 1.2rem; 
-      color: #fff;
-      font-size: 2rem; 
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0.5rem;
-      border-radius: 50%;
-      transition: background var(--transition-fast);
-      min-width: 44px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lightbox-close:hover { background: rgba(255,255,255,0.1); }
-    .lightbox p { 
-      color: var(--text-muted); 
-      margin-top: 1rem; 
-      text-align: center;
-      max-width: 600px;
-      font-size: 0.95rem;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { 
-        animation-duration: 0.01ms !important; 
-        animation-iteration-count: 1 !important; 
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important; 
-      }
-      .animate-on-scroll {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
-    
-    @media (max-width: 900px) {
-      html { min-height: 0; }
-      body { min-height: 0; }
-
-      .nav-toggle { display: flex; }
-      
-      .nav-links {
-        position: fixed;
-        top: 69px;
-        left: 0;
-        right: 0;
-        background: rgba(16, 22, 37, 0.99);
-        backdrop-filter: blur(10px);
-        flex-direction: column;
-        padding: 1rem 1.25rem;
-        gap: 0.5rem;
-        border-bottom: 1px solid var(--border);
-        transform: translateY(-150%);
-        transition: transform var(--transition-smooth);
-        z-index: 999;
-        max-height: calc(100dvh - 69px);
-        overflow-y: auto;
-      }
-      .nav-links.active { transform: translateY(0); }
-      .nav-links a { 
-        font-size: 1rem; 
-        padding: 0.8rem 0.5rem;
-        width: 100%;
-        justify-content: center;
-      }
-
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      
-      :root { --spacing: 3.5rem; }
-      h1 { font-size: 1.9rem; }
-      h2 { font-size: 1.5rem; }
-      .btn { padding: 0.8rem 1.6rem; font-size: 0.95rem; }
-
-      main > section.active-section {
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-      }
-
-      #home {
-        min-height: 100dvh;
-        padding: 4.5rem 0 2rem; 
-      }
-      #home > .container { padding-top: 0; padding-bottom: 0; }
-      #home h1 {
-        margin-bottom: 1rem;
-        font-size: clamp(1.8rem, 7vw, 2.5rem);
-      }
-      #home p {
-        margin: 1rem auto 1.5rem;
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-      #home .btn { margin-top: 0.5rem; }
-      
-      .about-img { width: min(100%, 360px); }
-      .project-img { aspect-ratio: 4 / 3; height: auto; }
-      
-      .whatsapp-btn { 
-        width: 48px; 
-        height: 48px; 
-        bottom: 1rem; 
-        right: 1rem; 
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .nav-links a { font-size: 0.95rem; padding: 0.7rem 0.5rem; }
-      h1 { font-size: clamp(1.7rem, 8vw, 2.15rem); }
-      h2 { font-size: 1.4rem; }
-      h3 { font-size: 1.05rem; }
-      p { font-size: 0.95rem; }
-      .btn { padding: 0.75rem 1.4rem; font-size: 0.9rem; }
-
-      #home { padding: 4.5rem 0 1.5rem; }
-      #home h1 { font-size: clamp(1.6rem, 8vw, 2.2rem); margin-bottom: 0.8rem; }
-      #home p { margin: 0.8rem auto 1.2rem; font-size: 0.95rem; line-height: 1.6; }
-      #home .btn { width: 100%; max-width: 280px; padding: 0.9rem 1.5rem; }
-      
-      .about-grid { gap: 1.5rem; }
-      
-      .portfolio-grid, .services-grid, .testimonial-grid, .blog-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      
-      .project-img { aspect-ratio: 4 / 3; height: auto; }
-      section { padding: 3rem 0; }
-      .faq-grid { margin: 1rem auto 0; }
-      .faq-item { padding: 0.8rem; }
-      .contact-grid { gap: 1.5rem; }
-      .contact-info li { font-size: 0.9rem; }
-      footer { padding: 1.5rem 0; font-size: 0.8rem; }
-      
-      .whatsapp-btn { 
-        width: 46px; 
-        height: 46px; 
-        bottom: max(0.8rem, env(safe-area-inset-bottom)); 
-        right: max(0.8rem, env(safe-area-inset-right));
-        font-size: 1.3rem;
-      }
-    }
-    
-    @media (max-width: 360px) {
-      h1 { font-size: 1.6rem; }
-      .btn { padding: 0.7rem 1.2rem; font-size: 0.85rem; }
-      #home { padding: 4rem 0 1rem; }
-      #home h1 { font-size: 1.5rem; margin-bottom: 0.6rem; }
-      #home p { margin: 0.6rem auto 1rem; font-size: 0.9rem; }
-      #home .btn { width: 100%; max-width: 260px; padding: 0.8rem 1.2rem; }
-    }
-
-    @media (min-width: 901px) {
-      .nav-toggle { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -1027,6 +23,10 @@
     <div class="container">
       <nav>
         <a href="#home" class="logo">Alan Studio</a>
+        <div class="availability-pill" aria-label="Currently available for new projects">
+          <span></span>
+          Available for projects
+        </div>
         
         <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
@@ -1039,7 +39,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#credentials">Credentials</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#blog">Blog</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -1051,9 +51,42 @@
   <main>  
     <section id="home" class="animate-on-scroll active-section">
       <div class="container">
-        <h1>Designs That Help<br>Small Businesses Grow</h1>
-        <p>I help small businesses look professional and get more customers through clean logos, strong brand identity, and websites that actually work.</p>
-        <a href="#contact" class="btn">Let's Work</a>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">Independent designer & developer · Ghana</p>
+            <h1>Ideas that look<br><span>clear, bold & memorable.</span></h1>
+            <p class="hero-description">I help small businesses build trust through focused brand identities, striking graphics, and digital experiences made with purpose.</p>
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn">Explore my work</a>
+              <a href="#contact" class="btn btn-secondary">Start a project</a>
+            </div>
+            <div class="hero-stats" aria-label="Designer highlights">
+              <div><strong>15+</strong><span>Design projects</span></div>
+              <div><strong>24h</strong><span>Fast enquiries</span></div>
+              <div><strong>Ghana</strong><span>Working locally</span></div>
+            </div>
+          </div>
+          <div class="hero-art" role="group" aria-label="A preview of selected graphic design work">
+            <div class="hero-art-halo" aria-hidden="true"></div>
+            <figure class="hero-art-main">
+              <img src="Flyer.png" alt="Black and gold hair and beauty salon promotional flyer" fetchpriority="high">
+              <figcaption>Featured flyer design</figcaption>
+            </figure>
+            <figure class="hero-art-card hero-art-logo">
+              <img src="Logo 2.png" alt="A&C Designs Hub logo design" loading="eager">
+            </figure>
+            <figure class="hero-art-card hero-art-merch">
+              <img src="T-shirt.png" alt="Custom T-shirt design mockup" loading="eager">
+            </figure>
+            <div class="hero-art-note"><span aria-hidden="true"></span>Designing with purpose</div>
+          </div>
+        </div>
+        <div class="capability-strip" aria-label="Design capabilities">
+          <span>Brand identity</span>
+          <span>Print design</span>
+          <span>Social graphics</span>
+          <span>Web layouts</span>
+        </div>
       </div>
     </section>
 
@@ -1070,9 +103,9 @@
           </div>
           <div class="animate-on-scroll">
             <h2>About Alan</h2>
-            <p>I'm Appiah-Appiagyei Alan a 15 year old graphic designer and web designer from Ghana. I'm the founder of Alan Studio. I started designing because every small business deserves to look professional and get noticed, even with a small budget.</p>
-            <p>Because of my age, I see things differently. I grew up online, so I understand what makes people stop scrolling, what looks modern, and how to connect with today's customers. I do most of my design work in Canva, I recently started learning Figma, and I'm about to learn more professional tools like Photoshop and Illustrator. On the coding side, I'm building my skills in web design and python, and I'm planning to learn app development next.</p>
-            <p>I'm not just building a portfolio, I'm building partnerships. When you work with me, you get clear communication, quick turnaround, designs made with your business goals in mind, and affordable rates that make sense for small business. If you're ready to make your business look bigger and more trusted, let's create something great together.</p>
+            <p>I'm Appiah-Appiagyei Alan, a 15-year-old graphic and web designer from Ghana, and the founder of Alan Studio. I started designing because every small business deserves to look professional and get noticed, even with a small budget.</p>
+            <p>Because of my age, I see things differently. I grew up online, so I understand what makes people stop scrolling, what looks modern, and how to connect with today's customers. I do most of my design work in Canva, I recently started learning Figma, and I'm expanding into professional tools like Photoshop and Illustrator. On the coding side, I'm building my skills in web design and Python, with app development next.</p>
+            <p>I'm not just building a portfolio; I'm building partnerships. When you work with me, you get clear communication, quick turnaround, designs made with your business goals in mind, and affordable rates. If you're ready to make your business look bigger and more trusted, let's create something great together.</p>
           </div>
         </div>
       </div>
@@ -1080,11 +113,23 @@
 
     <section id="portfolio">
       <div class="container">
-        <h2 class="animate-on-scroll">Portfolio</h2>
+        <div class="section-heading animate-on-scroll">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Portfolio</h2>
+          </div>
+          <p>Graphic design projects built for brands, events, and everyday marketing.</p>
+        </div>
+        <div class="portfolio-filters animate-on-scroll" aria-label="Filter portfolio projects">
+          <button type="button" class="filter-btn active" data-filter="all">All work</button>
+          <button type="button" class="filter-btn" data-filter="print">Print</button>
+          <button type="button" class="filter-btn" data-filter="identity">Identity</button>
+          <button type="button" class="filter-btn" data-filter="merch">Merch</button>
+        </div>
         <div class="portfolio-grid">
-          <article class="project-card animate-on-scroll" data-title="Promotional Flyer" tabindex="0" role="button" aria-label="Preview Promotional Flyer">
+          <article class="project-card animate-on-scroll" data-category="print" data-title="Promotional Flyer" tabindex="0" role="button" aria-label="Preview Promotional Flyer">
             <div class="project-img">
-              <img src="Flyer.png" alt="Promotional Flyer Design" loading="eager" onerror="this.parentElement.innerHTML='Flyer Design'">
+              <img src="Flyer.png" alt="Promotional Flyer Design" loading="lazy" onerror="this.parentElement.innerHTML='Flyer Design'">
             </div>
             <div class="project-info">
               <h3>Promotional Flyer</h3>
@@ -1092,9 +137,9 @@
             </div>
           </article>
           
-          <article class="project-card animate-on-scroll" data-title="Modern Business Card" tabindex="0" role="button" aria-label="Preview Modern Business Card">
+          <article class="project-card animate-on-scroll" data-category="identity" data-title="Modern Business Card" tabindex="0" role="button" aria-label="Preview Modern Business Card">
             <div class="project-img">
-              <img src="file_00000000494c81f48b4ecba5b40685fe.png" alt="Modern Business Card Design" loading="eager" onerror="this.parentElement.innerHTML='Business Card'">
+              <img src="file_00000000494c81f48b4ecba5b40685fe.png" alt="Modern Business Card Design" loading="lazy" onerror="this.parentElement.innerHTML='Business Card'">
             </div>
             <div class="project-info">
               <h3>Modern Business Card</h3>
@@ -1102,9 +147,9 @@
             </div>
           </article>
           
-          <article class="project-card animate-on-scroll" data-title="Event Poster" tabindex="0" role="button" aria-label="Preview Event Poster">
+          <article class="project-card animate-on-scroll" data-category="print" data-title="Event Poster" tabindex="0" role="button" aria-label="Preview Event Poster">
             <div class="project-img">
-              <img src="Alan's Nation.png" alt="Event Poster Design" loading="eager" onerror="this.parentElement.innerHTML='Event Poster'">
+              <img src="Alan's Nation.png" alt="Event Poster Design" loading="lazy" onerror="this.parentElement.innerHTML='Event Poster'">
             </div>
             <div class="project-info">
               <h3>Event Poster</h3>
@@ -1112,9 +157,9 @@
             </div>
           </article>
           
-          <article class="project-card animate-on-scroll" data-title="Brand Logo" tabindex="0" role="button" aria-label="Preview Brand Logo">
+          <article class="project-card animate-on-scroll" data-category="identity" data-title="Brand Logo" tabindex="0" role="button" aria-label="Preview Brand Logo">
             <div class="project-img">
-              <img src="Logo 2.png" alt="Brand Logo Design" loading="eager" onerror="this.parentElement.innerHTML='Brand Logo'">
+              <img src="Logo 2.png" alt="Brand Logo Design" loading="lazy" onerror="this.parentElement.innerHTML='Brand Logo'">
             </div>
             <div class="project-info">
               <h3>Brand Logo</h3>
@@ -1122,18 +167,71 @@
             </div>
           </article>
           
-          <article class="project-card animate-on-scroll" data-title="Custom T-Shirt" tabindex="0" role="button" aria-label="Preview Custom T-Shirt">
+          <article class="project-card animate-on-scroll" data-category="merch" data-title="Custom T-Shirt" tabindex="0" role="button" aria-label="Preview Custom T-Shirt">
             <div class="project-img">
-              <img src="T-shirt.png" alt="Custom T-Shirt Design" loading="eager" onerror="this.parentElement.innerHTML='T-Shirt Graphic'">
+              <img src="T-shirt.png" alt="Custom T-Shirt Design" loading="lazy" onerror="this.parentElement.innerHTML='T-Shirt Graphic'">
             </div>
             <div class="project-info">
               <h3>Custom T-Shirt Design</h3>
               <span>Merch / Print</span>
             </div>
           </article>
+        </div>
+        <article class="featured-case-study animate-on-scroll">
+          <div class="case-study-image">
+            <img src="Flyer.png" alt="Black and gold promotional flyer for a hair and beauty salon" loading="lazy">
+          </div>
+          <div class="case-study-content">
+            <p class="eyebrow">Featured case study</p>
+            <h3>Beauty Salon Promotional Flyer</h3>
+            <p>A promotional flyer design for a hair and beauty salon. The black-and-gold palette, prominent headline, and portrait collage give the services a bold visual presentation.</p>
+            <div class="case-study-focus">
+              <span>Design focus</span>
+              <p>Visual hierarchy · Contrast · Service information</p>
+            </div>
+            <a href="#contact" class="case-study-link">Discuss a similar project <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          
-         
+    <section id="credentials">
+      <div class="container">
+        <div class="section-heading animate-on-scroll">
+          <div>
+            <p class="eyebrow">Proof of learning</p>
+            <h2>Certifications & Courses</h2>
+          </div>
+          <p>Completed courses and verified certificates will be collected here as I earn them.</p>
+        </div>
+        <div class="certificate-showcase animate-on-scroll">
+          <div class="certificate-preview" aria-hidden="true">
+            <div class="certificate-frame">
+              <span class="certificate-emblem">A</span>
+              <span class="certificate-rule"></span>
+              <span class="certificate-caption">Certificate</span>
+              <span class="certificate-subcaption">of achievement</span>
+              <span class="certificate-seal">✦</span>
+            </div>
+          </div>
+          <div class="certificate-copy">
+            <span class="credential-label">Certificate collection</span>
+            <h3>My first certificate is still in progress.</h3>
+            <p>I’m building my skills now. When I complete a course, I’ll add the certificate here with its course name, issuer, completion date, and verification link.</p>
+            <div class="certificate-fields" aria-label="Details shown with each certificate">
+              <span>Course name</span>
+              <span>Issuing organization</span>
+              <span>Completion date</span>
+            </div>
+          </div>
+        </div>
+        <div class="learning-block animate-on-scroll">
+          <h3>Learning right now</h3>
+          <ul class="learning-list">
+            <li><span>Figma & UI design</span><span class="learning-status">In progress</span></li>
+            <li><span>Web development</span><span class="learning-status">In progress</span></li>
+            <li><span>Graphic design</span><span class="learning-status">Building experience</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1141,20 +239,26 @@
     <section id="services">
       <div class="container">
         <h2 class="animate-on-scroll">Services</h2>
+        <div class="process-strip animate-on-scroll" aria-label="My design process">
+          <div><span>01</span><strong>Brief</strong><small>Share your goal</small></div>
+          <div><span>02</span><strong>Create</strong><small>Build the concept</small></div>
+          <div><span>03</span><strong>Refine</strong><small>Perfect the details</small></div>
+          <div><span>04</span><strong>Deliver</strong><small>Send final files</small></div>
+        </div>
         <div class="services-grid">
           <div class="service-card animate-on-scroll">
             <h3>Flyer & Poster Design</h3>
             <p>Eye-catching designs that get customers to stop and look.</p>
             <ul>
               <li>1 design concept + 2 revisions</li>
-              <li>Print-ready PDF + JPG for Whatsapp</li>
+              <li>Print-ready PDF + JPG for WhatsApp</li>
               <li>Delivered in 24 hours</li>
               <li>From 80 GHS</li>
             </ul>
           </div>
           <div class="service-card animate-on-scroll">
             <h3>Logo Design</h3>
-            <p>Simple, clean logos made in Canva / Figma</p>
+            <p>Simple, clean logos made in Canva / Figma.</p>
             <ul>
               <li>2 logo concepts + 1 final</li>
               <li>Color + font list included</li>
@@ -1164,7 +268,7 @@
           </div>
           <div class="service-card animate-on-scroll">
             <h3>Social Media Graphics</h3>
-            <p>Simple posts for Instagram & Whatsapp status that look clean.</p>
+            <p>Simple posts for Instagram & WhatsApp status that look clean.</p>
             <ul>
               <li>5 posts/stories with your colors</li>
               <li>Canva link to edit yourself</li>
@@ -1174,10 +278,10 @@
           </div>
           <div class="service-card animate-on-scroll">
             <h3>Custom T-Shirt Design</h3>
-            <p>I design it, you print it. I don't print shirts</p>
+            <p>I design it, you print it. (I don't print shirts).</p>
             <ul>
-              <li>1 font design</li>
-              <li>PNG file for your printer</li>
+              <li>1 custom design concept</li>
+              <li>High-res PNG file for your printer</li>
               <li>Mockup to see how it looks</li>
               <li>From 60 GHS</li>
             </ul>
@@ -1196,42 +300,25 @@
       </div>
     </section>
 
-    <section id="testimonials">
-      <div class="container">
-        <h2 class="animate-on-scroll">What You'll Get</h2>
-        <div class="testimonial-grid">
-          <blockquote class="testimonial animate-on-scroll">
-            <p>"Clean communication and fast delivery. Alan keeps you updated from start to finish."</p>
-            <cite>My Promise</cite>
-          </blockquote>
-          <blockquote class="testimonial animate-on-scroll">
-            <p>"Clean, editable files you can actually use. No locked designs."</p>
-            <cite>What I Deliver</cite>
-          </blockquote>
-        </div>
-        <p style="text-align: center; margin-top: 24px; opacity: 0.7;">Real client reviews coming soon.</p>
-      </div>
-    </section>
-
     <section id="faq">
       <div class="container">
         <h2 class="animate-on-scroll">Frequently Asked Questions</h2>
         <div class="faq-grid">
           <details class="faq-item animate-on-scroll">
-            <summary>What's your typical turnaround time? </summary>
-            <p>Most designs like flyers, posters or logos take 2-3 days. Bigger projects like brand identity or websites take a bit longer. I'll give you a clear delivery date before we start, so you know exactly when to expect it.</p>
+            <summary>What's your typical turnaround time?</summary>
+            <p>Most designs like flyers, posters, or logos take 2-3 days. Bigger projects like brand identity or websites take a bit longer. I'll give you a clear delivery date before we start.</p>
           </details>
           <details class="faq-item animate-on-scroll">
-            <summary>How many revisions do I get? </summary>
-            <p>Every package comes with 2 free revisions so we can make it perfect. Small tweaks after that are still free, I want you to love the final result.</p>
+            <summary>How many revisions do I get?</summary>
+            <p>Every package comes with 2 free revisions so we can make it perfect. Small tweaks after that are still free; I want you to love the final result.</p>
           </details>
           <details class="faq-item animate-on-scroll">
-            <summary>What file formats will I receive? </summary>
+            <summary>What file formats will I receive?</summary>
             <p>You'll get JPG and PNG for online use, PDF for printing, and your editable Canva link so you can make small changes yourself later. If we work in Figma, you'll get that link too.</p>
           </details>
           <details class="faq-item animate-on-scroll">
-            <summary>Do you require upfront payment? </summary>
-            <p>Yes, 50% upfront to secure your spot, and the other 50% once you're happy with the work, before I send the final files. You can pay via MoMo, I'll share the details on your invoice.</p>
+            <summary>Do you require upfront payment?</summary>
+            <p>Yes, 50% upfront to secure your spot, and the other 50% once you're happy with the work, before I send the final files. You can pay via MoMo; I'll share the details on your invoice.</p>
           </details>
         </div>
       </div>
@@ -1244,17 +331,17 @@
           <article class="blog-card animate-on-scroll">
             <h3>How I Make Flyers People Can Read</h3>
             <p>I don't use big grammar. Just clear text and good colors.</p>
-            <a href="#contact" style="display: inline-block; margin-top: 12px; background: #00e5cc; color: #000; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 13px; text-decoration: none;">Ask me about this →</a>
+            <a href="#contact" class="blog-cta">Ask me about this →</a>
           </article>
           <article class="blog-card animate-on-scroll">
             <h3>2 Tools I Actually Use</h3>
             <p>I use Canva for most work and sometimes Kittl for logos. That's what I know well.</p>
-            <a href="#contact" style="display: inline-block; margin-top: 12px; background: #00e5cc; color: #000; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 13px; text-decoration: none;">Ask me about this →</a>
+            <a href="#contact" class="blog-cta">Ask me about this →</a>
           </article>
           <article class="blog-card animate-on-scroll">
             <h3>How To Tell Me What You Want</h3>
             <p>Send me your name, colors, and one example. That's all I need to start.</p>
-            <a href="#contact" style="display: inline-block; margin-top: 12px; background: #00e5cc; color: #000; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 13px; text-decoration: none;">Ask me about this →</a>
+            <a href="#contact" class="blog-cta">Ask me about this →</a>
           </article>
         </div>
       </div>
@@ -1265,20 +352,19 @@
         <h2 class="animate-on-scroll">Let's Work Together</h2>
         <div class="contact-grid">
           <div class="contact-info animate-on-scroll">
-            <p>Need a flyer, logo or poster? Message me on WhatsApp. I work with Canva & Kittl. Data comes and goes here, so I reply when I'm back online sometimes same day, sometimes in 1-2 days.</p>
+            <p>Need a flyer, logo, or poster? Message me on WhatsApp. I work with Canva & Kittl. Data comes and goes here, so I reply when I'm back online—sometimes the same day, sometimes in 1-2 days.</p>
             <ul>
               <li>📱 WhatsApp: +233 59 728 8418</li>
               <li>📧 hello@alanappiah2.com</li>
               <li>📍 Cape Coast, Ghana</li>
             </ul>
           </div>
-          <!-- ✅ FIX: Added id="contact-form" and removed inline onsubmit -->
           <form id="contact-form" class="animate-on-scroll">
             <input id="wName" type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
             <input id="wNumber" type="text" name="WhatsApp" placeholder="Your WhatsApp Number" required aria-label="Your WhatsApp Number">
-            <input id="Wneed" type="text" name="subject" placeholder="Project Type (e.g., Logo, Flyer)" aria-label="Project Type">
+            <input id="wNeed" type="text" name="subject" placeholder="Project Type (e.g., Logo, Flyer)" aria-label="Project Type">
             <textarea id="wMsg" name="message" placeholder="Tell me about your business & what you need..." required aria-label="Your Message"></textarea>
-            <button type="submit" class="btn" style="background: linear-gradient(90deg, #00e5cc, #00ffb7); color: #000; font-weight: 800; box-shadow: 0 0 20px rgba(0, 229, 204, 0.6); transform: scale(1.02);">Let's Cook! 🔥</button>
+            <button type="submit" class="btn btn-whatsapp">Let's Cook! 🔥</button>
           </form>
         </div>
       </div>
@@ -1288,13 +374,14 @@
   <footer>
     <div class="container">
       <p>&copy; <span id="year"></span> Appiah-Appiagyei Alan. - Built with Canva, Kittl & ❤️ in Cape Coast, GH. Let's Cook! 🔥</p>
-      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
     </div>
   </footer>
 
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
   <!-- WhatsApp Floating Button -->
-  <a href="https://wa.me/qr/5AJB422ES3GDA1" 
-     class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp" rel="noopener">💬</a>
+  <a href="https://wa.me/233597288418" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp" rel="noopener">💬</a>
 
   <!-- Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
@@ -1303,7 +390,7 @@
     <p id="lightbox-caption"></p>
   </div>
 
-  <!-- ✅ FIX: Moved inside body and fixed mismatched closing divs -->
+  <!-- WhatsApp Transition Screen -->
   <div id="wa-transition">
     <div class="wa-content">
       <div class="wa-rocket">🚀</div>
@@ -1313,195 +400,6 @@
     </div>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Mobile Navigation Toggle
-      const navToggle = document.querySelector('.nav-toggle');
-      const navLinks = document.querySelector('.nav-links');
-      
-      navToggle?.addEventListener('click', () => {
-        const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
-        navToggle.setAttribute('aria-expanded', !expanded);
-        navLinks.classList.toggle('active');
-        
-        if (window.innerWidth <= 900) {
-          document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-        }
-      });
-      
-      document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-          navToggle?.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (window.innerWidth <= 900 && 
-            navLinks.classList.contains('active') && 
-            !e.target.closest('.nav-links') && 
-            !e.target.closest('.nav-toggle')) {
-          navLinks.classList.remove('active');
-          navToggle?.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        }
-      });
-
-      // Scroll Animations
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-
-      // Lightbox Logic
-      const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      const lbCaption = document.getElementById('lightbox-caption');
-      const lbClose = document.querySelector('.lightbox-close');
-
-      document.querySelectorAll('.project-card').forEach(card => {
-        const openProject = () => {
-          const projectImg = card.querySelector('.project-img img');
-          const title = card.dataset.title || card.querySelector('h3')?.textContent || 'Project Preview';
-          
-          if (projectImg && projectImg.complete && projectImg.naturalWidth > 0) {
-            lbImg.src = projectImg.src;
-            lbImg.alt = title;
-            lbImg.style.display = 'block';
-          } else {
-            lbImg.removeAttribute('src');
-            lbImg.alt = '';
-            lbImg.style.display = 'none';
-          }
-          
-          lbCaption.textContent = title;
-          lightbox.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        };
-
-        card.addEventListener('click', openProject);
-        card.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openProject();
-          }
-        });
-      });
-
-      const closeLightbox = () => {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-        lbImg.src = '';
-      };
-
-      lbClose?.addEventListener('click', closeLightbox);
-      lightbox?.addEventListener('click', (e) => { 
-        if (e.target === lightbox) closeLightbox(); 
-      });
-      document.addEventListener('keydown', (e) => { 
-        if (e.key === 'Escape' && lightbox?.classList.contains('active')) {
-          closeLightbox();
-        }
-      });
-
-      // Show one section at a time
-      const sections = [...document.querySelectorAll('main > section')];
-      const sectionLinks = [...document.querySelectorAll('.nav-links a, a[href^="#"]')];
-
-      const showSection = (sectionId, updateHistory = true) => {
-        const target = sections.find(section => section.id === sectionId) || sections[0];
-        const activeId = target.id;
-
-        sections.forEach(section => {
-          const isActive = section === target;
-          section.classList.toggle('active-section', isActive);
-          section.setAttribute('aria-hidden', String(!isActive));
-
-          if (isActive) {
-            section.querySelectorAll('.animate-on-scroll').forEach(element => {
-              element.classList.add('is-visible');
-            });
-          }
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-          const isCurrent = link.getAttribute('href') === `#${activeId}`;
-          link.classList.toggle('active', isCurrent);
-          if (isCurrent) link.setAttribute('aria-current', 'page');
-          else link.removeAttribute('aria-current');
-        });
-
-        if (updateHistory && location.hash !== `#${activeId}`) {
-          history.pushState(null, '', `#${activeId}`);
-        }
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      };
-
-      const selectSection = event => {
-        const link = event.currentTarget;
-        const targetId = link.getAttribute('href')?.slice(1);
-        if (!targetId || !document.getElementById(targetId)) return;
-
-        event.preventDefault();
-        showSection(targetId);
-        navLinks?.classList.remove('active');
-        navToggle?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      };
-
-      sectionLinks.forEach(link => link.addEventListener('click', selectSection));
-      window.addEventListener('popstate', () => showSection(location.hash.slice(1), false));
-      showSection(location.hash.slice(1) || 'home', false);
-
-      // ✅ FIX: Form Submission (Fixed typos: documet -> document, missing brackets, matched name attributes)
-      const form = document.getElementById('contact-form');
-      const waScreen = document.getElementById('wa-transition');
-      
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          
-          const name = form.querySelector('[name="name"]')?.value || '';
-          const whatsapp = form.querySelector('[name="WhatsApp"]')?.value || '';
-          const subject = form.querySelector('[name="subject"]')?.value || '';
-          const message = form.querySelector('[name="message"]')?.value || '';
-
-          const text = `Hello Alan!%0AName: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(whatsapp)}%0ANeed: ${encodeURIComponent(subject)}%0ADetails: ${encodeURIComponent(message)}`;
-
-          // ✅ BONUS: Mobile Haptic Feedback (Makes the phone vibrate slightly for a premium feel)
-          if (navigator.vibrate) {
-            navigator.vibrate([50, 100, 50]);
-          }
-
-          waScreen.classList.add('show');
-
-          setTimeout(() => {
-            window.open(`https://wa.me/233597288418?text=${text}`, '_blank');
-            form.reset();
-            setTimeout(() => waScreen.classList.remove('show'), 800);
-          }, 1600);
-        });
-      }
-
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (window.innerWidth > 900) {
-            navLinks.classList.remove('active');
-            navToggle?.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-          }
-        }, 250);
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
